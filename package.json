@@ -1,0 +1,14 @@
+{
+  "name": "hippocampus",
+  "version": "1.0.0",
+  "description": "Standalone containerized central hub for Work Orders, Progress Updates, Ideas, and Context/News feeds with REST API, StreamableHTTP MCP, SQLite FTS5 search, and lightweight Web UI.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/server.mjs",
+    "test": "node --no-warnings test/run.mjs"
+  }
+}

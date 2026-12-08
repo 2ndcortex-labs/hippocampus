@@ -1,0 +1,20 @@
+services:
+  hippocampus:
+    build: .
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      PORT: "8787"
+      HIPPO_DB_PATH: "/data/hippocampus.db"
+      HIPPO_ADMIN_TOKEN: "${HIPPO_ADMIN_TOKEN:?Set HIPPO_ADMIN_TOKEN}"
+      HIPPO_AGENT_TOKEN: "${HIPPO_AGENT_TOKEN:-}"
+      HIPPO_INGEST_TOKEN: "${HIPPO_INGEST_TOKEN:-}"
+      HIPPO_READ_TOKEN: "${HIPPO_READ_TOKEN:-}"
+      HIPPO_TRUST_CF_ACCESS: "${HIPPO_TRUST_CF_ACCESS:-0}"
+      CF_TUNNEL_TOKEN: "${CF_TUNNEL_TOKEN:-}"
+    volumes:
+      - hippocampus_data:/data
+    restart: unless-stopped
+
+volumes:
+  hippocampus_data:
